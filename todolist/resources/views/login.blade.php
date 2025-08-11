@@ -2,23 +2,37 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>No autorizado</title>
+    <title>Iniciar Sesión</title>
     <link rel="stylesheet" href="{{ asset('css/login.css') }}">
 </head>
 <body>
     <div class="login-container">
-        <img src="https://ssl.gstatic.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" alt="Google Logo" style="width: 150px; margin-bottom: 20px;">
-        <h1>No estás autorizado</h1>
-        <p style="color: #666; font-size: 14px; margin-top: 10px;">
-            Por políticas de la empresa, solo puedes iniciar sesión con el correo asignado.
-        </p>
-        <p style="color: #666; font-size: 14px; margin-bottom: 20px;">
-            Si no tienes uno, por favor contacta con el área de IT para que te asignen uno.
-        </p>
-        <a href="{{ url('/login') }}" class="google-btn">
-            Volver al login
+        <h1>Iniciar sesión</h1>
+
+        <!-- Logo de Google encima del botón -->
+        <div class="google-logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Logo_2013_Google.png" alt="Google">
+        </div>
+
+        @if(session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if(session('error'))
+            <div class="alert alert-danger">
+                {{ session('error') }}
+            </div>
+        @endif
+
+        <a href="{{ route('auth.google') }}" class="google-btn">
+            Iniciar sesión con Google
         </a>
+
+        <div class="footer">
+            © 2025 
+        </div>
     </div>
 </body>
 </html>

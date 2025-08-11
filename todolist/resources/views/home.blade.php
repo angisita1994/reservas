@@ -7,6 +7,7 @@
     <title>holi</title>
 </head>
 <body>
-    
+    <h1>Bienvenido, usuario autenticado ✅</h1>
+
 </body>
 </html>

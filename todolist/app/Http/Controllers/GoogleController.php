@@ -50,7 +50,7 @@ class GoogleController extends Controller
     // Iniciar sesión
     Auth::login($user);
 
-    return redirect('views/home')->with('success', '✅ Gracias por ingresar');
+    return view('home')->with('success', '✅ Gracias por ingresar');
 
 }}
 
