@@ -17,13 +17,11 @@ Route::get('auth/google', [GoogleController::class, 'redirectToGoogle'])->name('
 Route::get('auth/google/callback', [GoogleController::class, 'handleGoogleCallback']);
 
 // Home protegido por login
-Route::get('/home', function () {
-    return view('home');
-})->middleware('auth');
+Route::get('/home', function () {return view('home'); })->middleware('auth');
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 // Vista de acceso denegado
-Route::get('/no-autorizado', function () {
-    return view('no-autorizado');
-})->name('no-autorizado');
+Route::get('/no-autorizado', function () {return view('no-autorizado'); })->name('no-autorizado');
+
+Route::post('/enviar', [GoogleController::class, 'enviarMensaje']);
