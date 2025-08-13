@@ -7,10 +7,12 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Events\MensajeEnviado;
-use Illuminate\Support\Facades\Session;
+use Google\Client;
+
 
 class GoogleController extends Controller
 {
+    
     public function redirectToGoogle()
     {
         return Socialite::driver('google')->redirect();
@@ -68,10 +70,17 @@ class GoogleController extends Controller
     $user = User::firstOrCreate(
         ['email' => $email],
         ['name' => $googleUser->name, 'google_id' => $googleUser->id]
+
     );
 
     // Guardar en sesión
-    session(['usuario' => $user]);
+    session([
+    'usuario' => [
+        'name' => $googleUser->name,
+        'email' => $googleUser->email,
+        'avatar' => $googleUser->avatar // 👈 Foto de perfil
+    ]
+]);
 
     // Iniciar sesión
     Auth::login($user);
